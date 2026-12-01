@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: data-agent-frontend
+spec:
+  selector:
+    matchLabels:
+      env: pre
+  template:
+    metadata:
+      labels:
+        env: pre
+    spec:
+      imagePullSecrets:
+        - name: aliyunregistrysecret
+      containers:
+        - name: data-agent-frontend
+          resources:
+            requests:
+              cpu: 10m
+              memory: 50Mi

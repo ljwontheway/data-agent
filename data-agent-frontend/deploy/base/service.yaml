@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: data-agent-frontend
+  labels:
+    name: data-agent-frontend
+    app: data-agent-frontend
+    language: js
+spec:
+  ports:
+    - port: 80
+      name: http
+      targetPort: 80
+      protocol: TCP
+      appProtocol: http
+  selector:
+    app: data-agent-frontend

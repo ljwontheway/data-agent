@@ -1,0 +1,6 @@
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: data-agent-frontend-hpa
+spec:
+  minReplicas: 2

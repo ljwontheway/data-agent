@@ -1,0 +1,38 @@
+name: retention_analysis
+display_name: 留存分析
+version: "1.0.0"
+description: 分析用户留存率，支持次日留存、3日留存、7日留存、30日留存等多种留存类型，可按维度拆分
+author: data-team
+category: analysis
+
+intent:
+  keywords: ["留存", "留存率", "次日留存", "7日留存", "30日留存", "retention"]
+  description: "用户希望分析某个时间段内的用户留存率数据"
+  examples:
+    - "帮我看一下最近7天的次日留存率"
+    - "分析一下3月份的7日留存趋势"
+    - "各渠道的次日留存率对比"
+
+parameters:
+  - name: retention_type
+    type: enum
+    options: ["次日留存", "3日留存", "7日留存", "30日留存"]
+    required: true
+    description: 留存类型
+    default: "次日留存"
+  - name: date_start
+    type: date
+    required: true
+    description: 分析开始日期
+  - name: date_end
+    type: date
+    required: true
+    description: 分析结束日期
+  - name: dimension
+    type: string
+    required: false
+    description: 分析维度（如渠道 channel、平台 platform）
+
+data_sources: ["clickhouse"]
+permissions: ["query"]
+response_type: query_result

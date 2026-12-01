@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: data-agent-frontend
+spec:
+  selector:
+    matchLabels:
+      env: dev
+  template:
+    metadata:
+      labels:
+        env: dev
+    spec:
+      imagePullSecrets:
+        - name: harbor
+      containers:
+        - name: data-agent-frontend
+          resources:
+            requests:
+              cpu: 10m
+              memory: 50Mi

@@ -1,0 +1,17 @@
+.git
+**/.git
+**/node_modules
+**/dist
+**/.venv
+**/venv
+**/chroma_data
+**/.env
+**/.env.local
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+**/.mypy_cache
+data-agent-backend/logs
+data-agent-backend/static
+**/*.md
+.DS_Store
